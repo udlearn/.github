@@ -1,0 +1,33 @@
+name: Lint Markdown documents
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/**/*.md'
+      - '.github/workflows/docs.yml' # This workflow
+  pull_request:
+    branches: [main]
+    paths:
+      - 'profile/**/*.md'
+      - '.github/workflows/docs.yml' # This workflow
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check markdown documents
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: 'profile/**/*.md'
